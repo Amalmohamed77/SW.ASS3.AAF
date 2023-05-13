@@ -1,27 +1,56 @@
+/**
+ * The type Paypal.
+ */
 public class Paypal extends PaymentMethod {
     // Fields
     private String email;
     private String password;
 
-    // Constructor
+    /**
+     * Instantiates a new Paypal.
+     *
+     * @param email    the email
+     * @param password the password
+     */
+// Constructor
     public Paypal(String email, String password) {
         this.email = email;
         this.password = password;
     }
 
-    // Getters and Setters
+    /**
+     * Gets email.
+     *
+     * @return the email
+     */
+// Getters and Setters
     public String getEmail() {
         return email;
     }
 
+    /**
+     * Sets email.
+     *
+     * @param email the email
+     */
     public void setEmail(String email) {
         this.email = email;
     }
 
+    /**
+     * Gets password.
+     *
+     * @return the password
+     */
     public String getPassword() {
         return password;
     }
 
+    /**
+     * Sets password.
+     *
+     * @param password the password
+     */
     public void setPassword(String password) {
         this.password = password;
     }

@@ -1,0 +1,114 @@
+-- DROP TABLE IF EXISTS Customer;
+-- CREATE TABLE Customer (
+--     id INTEGER PRIMARY KEY,
+--     firstName TEXT,
+--     lastName TEXT,
+--     address TEXT,
+--     email TEXT,
+--     phoneNumber TEXT,
+--     password TEXT DEFAULT '111111'
+-- );
+
+-- INSERT INTO Customer (id, firstName, lastName, address, email, phoneNumber) VALUES
+-- (1, 'John', 'Doe', '123 Main St.', 'johndoe@email.com', '555-123-4567'),
+-- (2, 'Jane', 'Doe', '456 Elm St.', 'janedoe@email.com', '555-234-5678'),
+-- (3, 'Bob', 'Smith', '789 Oak Ave.', 'bobsmith@email.com', '555-345-6789'),
+-- (4, 'Sara', 'Johnson', '321 Pine St.', 'sarajohnson@email.com', '555-456-7890'),
+-- (5, 'Tom', 'Wilson', '654 Cedar Ln.', 'tomwilson@email.com', '555-567-8901'),
+-- (6, 'Emily', 'Wang', '987 Maple Dr.', 'emilywang@email.com', '555-678-9012'),
+-- (7, 'David', 'Lee', '246 Birch Rd.', 'davidlee@email.com', '555-789-0123'),
+-- (8, 'Karen', 'Chen', '369 Chestnut St.', 'karenchen@email.com', '555-890-1234'),
+-- (9, 'Michael', 'Brown', '582 Walnut Ave.', 'michaelbrown@email.com', '555-901-2345'),
+-- (10, 'Amy', 'Garcia', '795 Cherry Ln.', 'amygarcia@email.com', '555-012-3456'),
+-- (11, 'Chris', 'Davis', '148 Pine St.', 'chrisdavis@email.com', '555-123-4567'),
+-- (12, 'Stephanie', 'Martinez', '357 Maple Dr.', 'stephaniemartinez@email.com', '555-234-5678'),
+-- (13, 'Matt', 'Hernandez', '864 Birch Rd.', 'matthernandez@email.com', '555-345-6789'),
+-- (14, 'Jessica', 'Lopez', '279 Cedar Ln.', 'jessicalopez@email.com', '555-456-7890'),
+-- (15, 'Daniel', 'Gonzalez', '582 Oak Ave.', 'danielgonzalez@email.com', '555-567-8901'),
+-- (16, 'Laura', 'Perez', '795 Main St.', 'lauraperez@email.com', '555-678-9012'),
+-- (17, 'Kevin', 'Taylor', '148 Walnut Ave.', 'kevintaylor@email.com', '555-789-0123'),
+-- (18, 'Amanda', 'Anderson', '357 Pine St.', 'amandaanderson@email.com', '555-890-1234'),
+-- (19, 'Jason', 'Thomas', '864 Elm St.', 'jasonthomas@email.com', '555-901-2345'),
+-- (20, 'Megan', 'Jackson', '279 Cedar Ln.', 'meganjackson@email.com', '555-012-3456');
+
+UPDATE Customer SET password = id * 1234 WHERE id BETWEEN 1 AND 20;
+-- CREATE TABLE Item (
+--     id INTEGER PRIMARY KEY,
+--     name TEXT,
+--     price REAL,
+--     brand TEXT,
+--     category TEXT,
+--     sealorloose TEXT,
+--     description TEXT
+-- );
+
+-- INSERT INTO Item (id, name, price, brand, category, sealorloose, description) VALUES
+-- (1, 'Sour Patch Kids', 1.99, 'Cadbury', 'Gummy candy', 'Loose', 'Sour and sweet gummy candy in the shape of kids.'),
+-- (2, 'Skittles', 2.49, 'Wrigley', 'Fruit candy', 'Loose', 'Colorful fruit-flavored candy in a bite-size shell.'),
+-- (3, 'M&Ms', 1.99, 'Mars', 'Chocolate candy', 'Loose', 'Milk chocolate candy pieces with a hard candy shell.'),
+-- (4, 'Twizzlers', 1.49, 'Hersheys', 'Licorice candy', 'Loose', 'Chewy twist-shaped candy with a fruity licorice flavor.'),
+-- (5, 'Haribo Goldbears', 2.99, 'Haribo', 'Gummy candy', 'Loose', 'Fruit-flavored gummy candy in the shape of bears.'),
+-- (6, 'Reeses Pieces', 2.99, 'Hersheys', 'Chocolate candy', 'Loose', 'Candy-coated peanut butter-flavored candy.'),
+-- (7, 'Jolly Ranchers', 1.49, 'Hersheys', 'Hard candy', 'Loose', 'Assorted fruit-flavored hard candy.'),
+-- (8, 'Nerds', 1.99, 'Nestle', 'Hard candy', 'Loose', 'Tiny, crunchy candy with a sweet and tangy flavor.'),
+-- (9, 'Airheads', 1.49, 'Perfetti Van Melle', 'Chewy candy', 'Loose', 'Chewy candy with a sweet and tangy flavor.'),
+-- (10, 'Gobstoppers', 1.99, 'Wonka', 'Hard candy', 'Loose', 'Hard candy with layers of different colors and flavors.'),
+-- (11, 'Starburst', 2.49, 'Wrigley', 'Fruit candy', 'Loose', 'Fruit-flavored chewy candy in a square shape.'),
+-- (12, 'Swedish Fish', 1.99, 'Cadbury', 'Gummy candy', 'Loose', 'Fish-shaped gummy candy with a fruity flavor.'),
+-- (13, 'Snickers', 1.99, 'Mars', 'Chocolate candy', 'Loose', 'Chocolate candy with peanuts, nougat, and caramel.'),
+-- (14, 'Kit Kat', 1.99, 'Nestle', 'Chocolate candy', 'Loose', 'Crispy wafer covered in milk chocolate.'),
+-- (15, 'Milk Duds', 1.49, 'Hersheys', 'Caramel candy', 'Loose', 'Candy-coated caramel bites.'),
+-- (16, 'Reeses Peanut Butter Cups', 2.99, 'Hersheys', 'Chocolate candy', 'Loose', 'Milk chocolate cups filled with peanut butter.'),
+-- (17, 'Butterfinger', 2.49, 'Nestle', 'Chocolate candy', 'Loose', 'Crispy peanut butter-flavored candy covered in chocolate.'),
+-- (18, 'Tootsie Rolls', 1.49, 'Tootsie Roll Industries', 'Chewy candy', 'Loose', 'Chewy chocolate-flavored candy.'),
+-- (19, 'Whoppers', 1.99, 'Hersheys', 'Malted milk candy', 'Loose', 'Candy-coated malted milk balls.'),
+-- (20, 'Jawbreakers', 1.49, 'Ferrara Candy Company', 'Hard candy', 'Loose', 'Hard candy balls that gradually change flavor and color.'),
+-- (21, 'Mentos', 1.99, 'Perfetti Van Melle', 'Hard candy', 'Loose', 'Hard candy with a chewy center and a minty flavor.'),
+-- (22, 'Milky Way', 1.99, 'Mars', 'Chocolate candy', 'Loose', 'Chocolate candy with nougat and caramel.'),
+-- (23, '3 Musketeers', 1.99, 'Mars', 'Chocolate candy', 'Loose', 'Light and fluffy chocolate-flavored candy.'),
+-- (24, 'Baby Ruth', 2.49, 'Nestle', 'Chocolate candy', 'Loose', 'Candy bar with peanuts, caramel, and nougat covered in chocolate.'),
+-- (25, 'Sour Punch Straws', 1.99, 'American Licorice Company', 'Sour candy', 'Loose', 'Sour chewy candy straws with a fruity flavor.'),
+-- (26, 'Sour Skittles', 2.49, 'Wrigley', 'Sour candy', 'Loose', 'Sour fruit-flavored candy in a bite-size shell.'),
+-- (27, 'Lifesavers', 1.49, 'Wrigley', 'Hard candy', 'Loose', 'Assorted fruit-flavored hard candy with a hole in the center.'),
+-- (28, 'Dots', 1.99, 'Tootsie Roll Industries', 'Gummy candy', 'Loose', 'Gummy candy with a fruit flavor and a chewy texture.'),
+-- (29, 'Toblerone', 3.99, 'Tobler', 'Chocolate candy', 'Sealed', 'Swiss chocolate candy with nougat and honey almond nougat.'),
+-- (30, 'Hersheys Kisses', 1.99, 'Hersheys', 'Chocolate candy', 'Loose', 'Small chocolate candy pieces shaped like kisses.'),
+-- (31, 'Mounds', 1.99, 'Hersheys', 'Chocolate candy', 'Loose', 'Chocolate candy with coconut filling covered in dark chocolate.'),
+-- (32, 'Almond Joy', 1.99, 'Hersheys', 'Chocolate candy', 'Loose', 'Chocolate candy with coconut and almond filling.'),
+-- (33, 'Junior Mints', 1.99, 'Tootsie Roll Industries', 'Chocolate candy', 'Loose', 'Small chocolate candy pieces filled with mint-flavored cream.'),
+-- (34, 'York Peppermint Patties', 1.99, 'Hersheys', 'Chocolate candy', 'Loose', 'Chocolate candy with a peppermint-flavored filling.'),
+-- (35, 'Milky Way Midnight', 1.99, 'Mars', 'Chocolate candy', 'Loose', 'Chocolate candy with dark chocolate coating and vanilla-flavored nougat.'),
+-- (36, 'Snickers Almond', 1.99, 'Mars', 'Chocolate candy', 'Loose', 'Chocolate candy with almonds, nougat, and caramel.'),
+-- (37, 'Hersheys Cookies n Creme', 1.99, 'Hersheys', 'Chocolate candy', 'Loose', 'White chocolate candy with cookie pieces.'),
+-- (38, '100 Grand', 1.99, 'Nestle', 'Chocolate candy', 'Loose', 'Candy bar with caramel and crispy rice covered in milk chocolate.'),
+-- (39, 'Skor', 1.99, 'Hersheys', 'Chocolate candy', 'Loose', 'Butter toffee-flavored candy covered in milk chocolate.'),
+-- (40, 'Heath', 2.49, 'Hersheys', 'Chocolate candy', 'Loose', 'Toffee-flavored candy covered in milk chocolate.');
+
+
+-- CREATE TABLE orders(
+--     id INTEGER PRIMARY KEY,
+--     customerID INTEGER,
+--     items TEXT,
+--     itemsAmounts TEXT,
+--     paymentMethod TEXT,
+--     totalAmount REAL,
+--     Address TEXT
+-- );
+
+-- INSERT INTO orders (id, customerID, items, itemsAmounts, paymentMethod, totalAmount, Address) VALUES
+-- (1, 1, '2, 5, 8', '2, 1, 5', 'creditCard', 7.47, '123 Main St'),
+-- (2, 3, '12, 16, 21, 24', '1, 3, 2, 2', 'paypal', 8.46, '456 Elm St'),
+-- (3, 2, '1, 4, 9, 11', '3, 2, 1, 1', 'cash', 8.96, '789 Oak St'),
+-- (4, 5, '18, 20, 25', '1, 2, 1', 'loyaltyPoints', 4.47, '321 Pine St'),
+-- (5, 2, '6, 10, 13, 14, 15', '1, 2, 3, 1, 2', 'creditCard', 10.44, '654 Birch St'),
+-- (6, 4, '3, 7, 17, 19, 26', '2, 1, 1, 3, 2', 'giftVoucher', 9.95, '987 Maple St'),
+-- (7, 1, '22, 29, 34, 38', '1, 2, 3, 2', 'creditCard', 10.95, '246 Cedar St'),
+-- (8, 5, '31, 33, 36, 39', '2, 1, 3, 1', 'paypal', 7.96, '135 Walnut St'),
+-- (9, 3, '23, 27, 28, 30, 37', '3, 2, 1, 1, 1', 'creditCard', 13.45, '864 Pine St'),
+-- (10, 4, '32, 35, 40', '2, 1, 2', 'cash', 5.47, '579 Oak St');
+
+
+SELECT * FROM Customer;
+-- SELECT * FROM Item;
+-- SELECT * FROM orders;
+

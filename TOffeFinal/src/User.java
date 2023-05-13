@@ -3,6 +3,9 @@ import java.util.*;
 import javax.mail.*;
 import javax.mail.internet.*;
 
+/**
+ * The type User.
+ */
 public class User {
     private String username;
     private String password;
@@ -12,6 +15,14 @@ public class User {
 //    private String otp;
 //    private boolean isAuthenticated;
 
+    /**
+     * Instantiates a new User.
+     *
+     * @param username the username
+     * @param password the password
+     * @param email    the email
+     * @param phone    the phone
+     */
     public User(String username, String password, String email, String phone) {
         this.username = username;
         this.password = password;
@@ -21,10 +32,20 @@ public class User {
         //this.isAuthenticated = false;
     }
 
+    /**
+     * Gets username.
+     *
+     * @return the username
+     */
     public String getUsername() {
         return this.username;
     }
 
+    /**
+     * Gets password.
+     *
+     * @return the password
+     */
     public String getPassword() {
         return this.password;
     }
@@ -33,14 +54,29 @@ public class User {
 //        return this.email;
 //    }
 
+    /**
+     * Gets phone.
+     *
+     * @return the phone
+     */
     public String getPhone() {
         return this.phone;
     }
 
+    /**
+     * Sets username.
+     *
+     * @param username the username
+     */
     public void setUsername(String username) {
         this.username = username;
     }
 
+    /**
+     * Sets password.
+     *
+     * @param password the password
+     */
     public void setPassword(String password) {
         this.password = password;
     }
@@ -49,6 +85,11 @@ public class User {
 //        this.email = email;
 //    }
 
+    /**
+     * Sets phone.
+     *
+     * @param phone the phone
+     */
     public void setPhone(String phone) {
         this.phone = phone;
     }

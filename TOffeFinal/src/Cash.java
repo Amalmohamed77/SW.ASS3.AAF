@@ -1,6 +1,11 @@
-
+/**
+ * The type Cash.
+ */
 public class Cash extends PaymentMethod {
 
+    /**
+     * Instantiates a new Cash.
+     */
     public Cash() {
         // Constructor for the Cash class
     }
