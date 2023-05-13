@@ -11,6 +11,9 @@ public class Main {
      * @param args the input arguments
      */
     public static void main(String[] args) {
+        Connect Customer = new Connect("Customer");
+        Connect Item = new Connect("Item");
+        Connect orders = new Connect("orders");
         OnlineStore store = new OnlineStore();
         Scanner scanner = new Scanner(System.in);
         Customer customer=null;
@@ -62,7 +65,7 @@ public class Main {
                     System.out.println("Enter the phone number:");
                     String phone = scanner.nextLine();
 
-                    customer= store.registerCustomer(username, password, firstName, lastName, address, email, phone);
+                    String Address = street + '_' + city + '_' + state ;
 
                     if (customer != null) {
                         customer.register();
@@ -76,6 +79,10 @@ public class Main {
                         }
 
                         System.out.println("Customer registered successfully.");
+
+                        customer= store.registerCustomer(username, password, firstName, lastName, address, email, phone);
+                        Customer.insertInCustomerTable(Customer.getLastUserId()+1,firstName,lastName,Address,email,phone,password);
+
                         // Set isRegistered to true
                         isRegistered = true;
                     }
@@ -150,6 +157,13 @@ public class Main {
                     String loginEmail = scanner.nextLine();
                     System.out.println("Enter the password:");
                     String loginPassword = scanner.nextLine();
+                    while (!Customer.checkCredentials(loginEmail,loginPassword)){
+                        System.out.println("not registerd email try again");
+                        System.out.println("Enter the email address:");
+                        loginEmail = scanner.nextLine();
+                        System.out.println("Enter the password:");
+                        loginPassword = scanner.nextLine();
+                    }
                     customer = store.login(loginEmail, loginPassword);
 
 //                    for (Customer customer : customers) {
@@ -193,22 +207,36 @@ public class Main {
                     System.out.println("Enter the item ID:");
                     int itemId = scanner.nextInt();
                     scanner.nextLine(); // Consume the newline character
+
                     System.out.println("Enter the item name:");
                     String itemName = scanner.nextLine();
+
                     System.out.println("Enter the item description:");
                     String itemDescription = scanner.nextLine();
+
                     System.out.println("Enter the item price:");
                     double itemPrice = scanner.nextDouble();
+
                     scanner.nextLine(); // Consume the newline character
                     System.out.println("Enter the brand name:");
+
                     String brandName = scanner.nextLine();
                     Brand brand = new Brand(brandName);
+
                     System.out.println("Enter the category name:");
                     String categoryName = scanner.nextLine();
+
+                    System.out.println("Seal or Loose:");
+                    String sealorloose = scanner.nextLine();
+
                     Category category = new Category(categoryName);
                     Item item = new Item(itemId, itemName, itemDescription, itemPrice, brand, category);
+
                     store.addItem(item);
-                    System.out.println("Item added successfully.");
+                    float itmprice = (float) itemPrice;
+
+                    Item.insertInItemsTable(Item.getLastUserId()+1,itemName,itmprice,brandName,categoryName,sealorloose,itemDescription);
+                    System.out.println("Item added successfully.\nCONGRATULATIONS!!!!!");
                     break;
                 case 4:
                     // Remove an item from the store
@@ -226,6 +254,7 @@ public class Main {
                         System.out.println("Item not found.");
                     } else {
                         store.removeItem(itemToRemove);
+                        Item.deleteFromTable(itemId);
                         System.out.println("Item removed successfully.");
                     }
                     break;
@@ -282,39 +311,69 @@ public class Main {
                     }
                     break;
                 case 9:
-
+                    //Place an order
                     if (customer == null) {
                         System.out.println("You must be logged in to place an order.");
                         break;
                     }
-                    System.out.println("Enter the order ID:");
-                    int orderId = scanner.nextInt();
                     scanner.nextLine(); // Consume the newline character
                     List<OrderItem> orderItems = new ArrayList<>();
-                    while (true) {
-                        System.out.println("Enter the item ID (0 to finish):");
-                        itemId = scanner.nextInt();
-                        scanner.nextLine(); // Consume the newline character
-                        if (itemId == 0) {
-                            break;
+//                    while (true) {
+//                        System.out.println("Enter the item ID (0 to finish):");
+//                        itemId = scanner.nextInt();
+//                        scanner.nextLine(); // Consume the newline character
+//                        if (itemId == 0) {
+//                            break;
+//                        }
+//                        Item orderedItem = null;
+//                        for (Item i : store.getItems()) {
+//                            if (i.getId() == itemId) {
+//                                orderedItem = i;
+//                                break;
+//                            }
+//                        }
+//                        if (orderedItem == null) {
+//                            System.out.println("Item not found.");
+//                            continue;
+//                        }
+//                        System.out.println("Enter the quantity:");
+//                        int quantity = scanner.nextInt();
+//                        scanner.nextLine(); // Consume the newline character
+//                        OrderItem orderItem = new OrderItem(orderedItem, quantity);
+//                        orderItems.add(orderItem);
+//                    }
+                    String items_ids = "";
+                    int new_id = 0;
+                    String item_amounts = "";
+                    float new_amount = 0 ;
+                    float price = 0;
+                    int choice = 0;
+                    while (choice != 2) {
+                        System.out.print("Enter the id of item you want: ");
+                        new_id = scanner.nextInt();
+                        System.out.print("how much do you want to add? ");
+                        new_amount = scanner.nextFloat();
+                        price = price + new_amount * Item.getPriceById(new_id);
+                        items_ids = items_ids + ", " + new_id;
+                        item_amounts = item_amounts + ", " + Float.toString(new_amount);
+                        System.out.print("Do you want to add more items?\n" +
+                                "1-Yes\n" +
+                                "2-No\n" +
+                                "Your choice: ");
+                        choice = scanner.nextInt();
+                        while (choice != 1 && choice != 2) {
+                            System.out.println("Wrong input");
+                            System.out.print("Do you want to add more items?\n" +
+                                    "1-Yes\n" +
+                                    "2-No\n" +
+                                    "Your choice: ");
+                            choice = scanner.nextInt();
                         }
-                        Item orderedItem = null;
-                        for (Item i : store.getItems()) {
-                            if (i.getId() == itemId) {
-                                orderedItem = i;
-                                break;
-                            }
-                        }
-                        if (orderedItem == null) {
-                            System.out.println("Item not found.");
-                            continue;
-                        }
-                        System.out.println("Enter the quantity:");
-                        int quantity = scanner.nextInt();
-                        scanner.nextLine(); // Consume the newline character
-                        OrderItem orderItem = new OrderItem(orderedItem, quantity);
-                        orderItems.add(orderItem);
                     }
+                    items_ids = items_ids.substring(2,items_ids.length());
+                    item_amounts = item_amounts.substring(2,item_amounts.length());
+
+
                     System.out.println("Select a payment method:");
                     System.out.println("1. Credit card");
                     System.out.println("2. PayPal");
@@ -345,8 +404,16 @@ public class Main {
                     state = scanner.nextLine();
                     System.out.println("ZIP code:");
                     zipCode = scanner.nextLine();
+
+                    String Addresss = street + '_' + city + '_' + state ;
+
+                    System.out.println("Enter your personal id: ");
+                    int customerID = scanner.nextInt();
+                    System.out.println("Enter the payment method: ");
+                    String paymthd = scanner.next();
                     Address shippingAddress = new Address(street, city, state, zipCode);
-                    store.placeOrder(orderId, customer, orderItems, paymentMethod, shippingAddress);
+                    store.placeOrder(orders.getLastUserId()+1, customer, orderItems, paymentMethod, shippingAddress);
+                    orders.insertInOrdersTable(orders.getLastUserId()+1,customerID,items_ids,item_amounts,paymthd,price,Addresss);
                     System.out.println("Order placed successfully.");
                     break;
                 case 10:

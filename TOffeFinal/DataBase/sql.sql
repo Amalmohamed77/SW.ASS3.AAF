@@ -108,7 +108,7 @@ UPDATE Customer SET password = id * 1234 WHERE id BETWEEN 1 AND 20;
 -- (10, 4, '32, 35, 40', '2, 1, 2', 'cash', 5.47, '579 Oak St');
 
 
-SELECT * FROM Customer;
+-- SELECT * FROM Customer;
 -- SELECT * FROM Item;
--- SELECT * FROM orders;
+SELECT * FROM orders;
 

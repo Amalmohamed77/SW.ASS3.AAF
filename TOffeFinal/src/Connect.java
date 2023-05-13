@@ -240,7 +240,7 @@ public class Connect {
     }
 
 
-    private void deleteFromTable(int id) {
+    public void deleteFromTable(int id) {
         String sql = "DELETE FROM "+ table_name +" WHERE id = ?";
 
         try{
@@ -491,5 +491,28 @@ public class Connect {
         }
 
         return lastId;
+    }
+
+
+    public float getPriceById(int id) {
+        float price = 0;
+
+        try {
+            Connection conn = this.connect();
+            Statement stmt = conn.createStatement();
+
+            ResultSet rs = stmt.executeQuery("SELECT price FROM " + table_name + " WHERE id = " + id );
+
+            if (rs.next()) {
+                price = rs.getFloat(1);
+            }
+
+            rs.close();
+            stmt.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return price;
     }
 }

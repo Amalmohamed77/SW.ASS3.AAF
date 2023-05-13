@@ -25,8 +25,8 @@ public class OTPMAIL {
         props.put("mail.smtp.socketFactory.class", "javax.net.ssl.SSLSocketFactory");
 
         // Set the email credentials
-        final String username = "engziad90@gmail.com"; /*PUT UR ACTUAL MAIL*/
-        final String password = "lqspbopjuykbceav";  /*PUT THE PASSWORD YOU KNEW FROM 2STEP VERIFICARION*/
+        final String username = "freedom6103@gmail.com"; /*PUT UR ACTUAL MAIL*/
+        final String password = "bdhnodmlesevkwmq";  /*PUT THE PASSWORD YOU KNEW FROM 2STEP VERIFICARION*/
 
         // Create a new session with the email properties and credentials
         Session session = Session.getInstance(props, new Authenticator() {
