@@ -57,7 +57,17 @@ public class Connect {
     }
 
 
-
+    /**
+     * Insert in customer table.
+     *
+     * @param id          the id
+     * @param firstName   the first name
+     * @param lastName    the last name
+     * @param address     the address
+     * @param email       the email
+     * @param phoneNumber the phone number
+     * @param password    the password
+     */
     public void insertInCustomerTable(int id, String firstName, String lastName, String address, String email, String phoneNumber, String password) {
         String sql = "INSERT INTO "+ table_name +"(id, firstName, lastName, address, email, phoneNumber, password) VALUES(?,?,?,?,?,?,?)";
 
@@ -78,6 +88,17 @@ public class Connect {
 
     }
 
+    /**
+     * Insert in items table.
+     *
+     * @param id          the id
+     * @param name        the name
+     * @param price       the price
+     * @param brand       the brand
+     * @param category    the category
+     * @param sealorloose the sealorloose
+     * @param description the description
+     */
     public void insertInItemsTable(int id, String name, float price, String brand, String category, String sealorloose, String description ) {
         String sql = "INSERT INTO "+ table_name +
         "(id, name, price, brand, category, sealorloose, description) VALUES(?,?,?,?,?,?,?)";
@@ -99,6 +120,17 @@ public class Connect {
 
     }
 
+    /**
+     * Insert in orders table.
+     *
+     * @param id            the id
+     * @param customerID    the customer id
+     * @param items         the items
+     * @param itemsAmounts  the items amounts
+     * @param paymentMethod the payment method
+     * @param totalAmount   the total amount
+     * @param Address       the address
+     */
     public void insertInOrdersTable(int id, int customerID, String items, String itemsAmounts, String paymentMethod, float totalAmount, String Address) {
         String sql = "INSERT INTO "+ table_name +"(id, customerID, items, itemsAmounts, paymentMethod, totalAmount, Address) VALUES(?,?,?,?,?,?,?)";
 
@@ -421,7 +453,7 @@ public class Connect {
                 System.out.println(
                         rs.getInt("id") + "\t" +
                         rs.getString("name") + "\t" +
-                        rs.getFloat("price") + "\t" +
+                        rs.getFloat ("price") + "\t" +
                         rs.getString("brand") + "\t" +
                         rs.getString("category") + "\t" +
                         rs.getString("sealorloose") + "\t" +
@@ -438,7 +470,6 @@ public class Connect {
      *
      * @return the last user id
      */
-
     public int getLastUserId() {
         int lastId = -1;
 
