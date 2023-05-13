@@ -34,7 +34,10 @@ public class Main {
             System.out.println("10. Calculate total revenue");
             System.out.println("11. Calculate total orders");
             System.out.println("12. Calculate total items sold");
-            System.out.println("13. Exit");
+            System.out.println("13. search items by item name");
+            System.out.println("14. search items by category name");
+            System.out.println("15. show catelog");
+            System.out.println("16. Exit");
 
             int option = scanner.nextInt();
             scanner.nextLine(); // Consume the newline character
@@ -318,6 +321,8 @@ public class Main {
                     }
                     scanner.nextLine(); // Consume the newline character
                     List<OrderItem> orderItems = new ArrayList<>();
+                    System.out.println("Our Products:\n");
+                    Item.selectAll();
 //                    while (true) {
 //                        System.out.println("Enter the item ID (0 to finish):");
 //                        itemId = scanner.nextInt();
@@ -432,8 +437,22 @@ public class Main {
                     System.out.println("Total items sold: " + totalItemsSold);
                     break;
                 case 13:
+                    System.out.println("Enter the name of the item you wanna search for: ");
+                    String key = scanner.next();
+                    Item.search_viewByName(key);
+                    break;
+                case 14:
+                    System.out.println("Enter the name of the category you wanna search by: ");
+                    String catkey = scanner.next();
+                    Item.search_viewByCategory(catkey);
+                    break;
+                case 15:
+                    Item.selectAll();
+                    break;
+                case 16:
                     // Exit
                     System.exit(0);
+
                 default:
                     System.out.println("Invalid option.");
             }
