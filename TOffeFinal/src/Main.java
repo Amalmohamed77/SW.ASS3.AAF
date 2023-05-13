@@ -57,7 +57,8 @@ public class Main {
                     customer= store.registerCustomer(username, password, firstName, lastName, address, email, phone);
 
                     if (customer != null) {
-                        System.out.println("OTP has been sent to user's email.");
+                        customer.register();
+//                        System.out.println("OTP has been sent to user's email.");
                         System.out.print("Enter OTP received on email: ");
                         String otp = scanner.nextLine();
                         boolean isOTPVerified = customer.verifyOTP(otp);

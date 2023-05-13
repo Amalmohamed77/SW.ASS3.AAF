@@ -96,13 +96,14 @@ public class Customer extends User {
 
     public boolean register() {
         String to = this.email;
-        String subject = "OTP for user registration";
-        this.otp = generateOTP();
-        String message = "Dear " + this.getUsername() + ",\n\nYour OTP for user registration is: " + this.otp + "\n\nPlease do not share this OTP with anyone.\n\nThank you,\nThe Online Store Team";
-        sendEmail(to, subject, message);
+//        String subject = "OTP for user registration";
+//        this.otp = generateOTP();
+//        String message = "Dear " + this.username + ",\n\nYour OTP for user registration is: " + this.otp + "\n\nPlease do not share this OTP with anyone.\n\nThank you,\nThe Online Store Team";
+//        sendEmail(to, subject, message);
+        OTPMAIL o = new OTPMAIL();
+        otp = o.sendTo(to);
         this.isRegistered = true;
         return true;
-
     }
 
     public boolean verifyOTP(String otp) {
